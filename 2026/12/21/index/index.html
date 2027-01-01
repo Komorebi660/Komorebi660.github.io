@@ -404,12 +404,24 @@
 <div class="copyright">
   
   &copy; 2019 – 
-  <span itemprop="copyrightYear">2026</span>
+  <span itemprop="copyrightYear">2027</span>
   <span class="with-love">
     <i class="at"></i>
   </span>
   <span class="author" itemprop="copyrightHolder">Yaoqi Chen</span>
-</div>
+</div><script>
+  (function() {
+    var el = document.querySelector('footer [itemprop="copyrightYear"]');
+    if (el) {
+      var year = new Date().getFullYear();
+      var built = parseInt(el.textContent, 10) || 0;
+      if (year > built) {
+        el.textContent = year;
+      }
+    }
+  })();
+</script>
+
 
         
 

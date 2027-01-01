@@ -1265,7 +1265,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #9a86a4;
+  background: #75ace3;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2921,8 +2921,9 @@ ul.breadcrumb li + li:last-child {
   padding-bottom: 4px;
 }
 .post-body .award-item {
-  padding: 9px 0;
+  padding: 6px 0;
   align-items: baseline;
+  border-bottom: none;
 }
 .edu-badge,
 .pub-venue,
