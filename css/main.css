@@ -1265,7 +1265,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #75ace3;
+  background: #4bff86;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2728,10 +2728,12 @@ ul.breadcrumb li + li:last-child {
   --tag-neutral-border: #e4e6ea;
   --chip-bg: #fafafa;
   --chip-border: #dfe3e8;
+  --chip-divider: #e3e7ed;
   --chip-color: #4a525d;
   --chip-hover-bg: #f0f4f8;
   --chip-hover-border: #c3d2e2;
   --chip-hover-color: #2e4b66;
+  --star-color: #c28e27;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -2765,10 +2767,12 @@ ul.breadcrumb li + li:last-child {
     --tag-neutral-border: rgba(255,255,255,0.12);
     --chip-bg: rgba(255,255,255,0.04);
     --chip-border: #4d535c;
+    --chip-divider: #4b525c;
     --chip-color: #c8cfd8;
     --chip-hover-bg: rgba(143,176,207,0.14);
     --chip-hover-border: rgba(143,176,207,0.36);
     --chip-hover-color: #b2cbe2;
+    --star-color: #ddb559;
   }
 }
 .headband {
@@ -2841,6 +2845,8 @@ ul.breadcrumb li + li:last-child {
 }
 .links-of-author-item a,
 .links-of-author-item span.exturl {
+  display: inline-flex;
+  align-items: center;
   max-width: 100%;
   padding: 2px 7px;
   border-radius: 4px;
@@ -2854,6 +2860,19 @@ ul.breadcrumb li + li:last-child {
 .links-of-author-item a:hover i,
 .links-of-author-item span.exturl:hover i {
   color: var(--accent);
+}
+.scholar-cite-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--tag-blue-color);
+  background: var(--tag-blue-bg);
+  border: 1px solid var(--tag-blue-border);
+  border-radius: 10px;
 }
 .posts-expand .post-header {
   margin-bottom: 26px;
@@ -2965,6 +2984,52 @@ ul.breadcrumb li + li:last-child {
   color: var(--tag-neutral-color);
   border-color: var(--tag-neutral-border);
 }
+.post-body .edu-item {
+  align-items: center;
+}
+.post-body .edu-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 82px;
+  padding-top: 0;
+}
+.post-body .edu-logos img.edu-logo {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 1;
+}
+.post-body .edu-logos img.edu-logo:hover {
+  opacity: 1;
+}
+.post-body .edu-logos img.edu-logo-ustc {
+  width: 38px;
+  height: 38px;
+}
+.post-body .edu-logos img.edu-logo-ustc.edu-logo-single {
+  width: 42px;
+  height: 42px;
+}
+.post-body .edu-logos img.edu-logo-ms {
+  width: 26px;
+  height: 26px;
+}
+@media (prefers-color-scheme: dark) {
+  .post-body .edu-logos img.edu-logo {
+    opacity: 0.95;
+  }
+  .post-body .edu-logos img.edu-logo:hover {
+    opacity: 1;
+  }
+  .post-body .edu-logos img.edu-logo-ustc {
+    filter: brightness(2.35) saturate(0.85);
+  }
+}
 .edu-header {
   display: flex;
   justify-content: space-between;
@@ -3042,6 +3107,23 @@ ul.breadcrumb li + li:last-child {
   background: var(--chip-hover-bg);
   border-color: var(--chip-hover-border);
 }
+.post-body a.pub-link:hover .pub-star {
+  border-left-color: var(--chip-hover-border);
+}
+.post-body .pub-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 3px;
+  padding-left: 7px;
+  border-left: 1px solid var(--chip-divider);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease;
+}
+.post-body .pub-star i {
+  font-size: 0.82em;
+  color: var(--star-color);
+}
 .award-content {
   line-height: 1.55;
 }
@@ -3068,6 +3150,10 @@ ul.breadcrumb li + li:last-child {
   }
   .edu-header {
     flex-direction: column;
+  }
+  .post-body .edu-logos {
+    justify-content: flex-start;
+    width: auto;
   }
   .pub-tag {
     width: auto;

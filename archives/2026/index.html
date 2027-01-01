@@ -262,7 +262,7 @@
         <a href="mailto:yaoqi_chen@mail.ustc.edu.cn" title="E-Mail → mailto:yaoqi_chen@mail.ustc.edu.cn" rel="noopener" target="_blank"><i class="fas fa-envelope fa-fw"></i>E-Mail</a>
       </span>
       <span class="links-of-author-item">
-        <a href="https://scholar.google.com/citations?user=D6ImTuAAAAAJ&hl=en" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;D6ImTuAAAAAJ&amp;hl&#x3D;en" rel="noopener" target="_blank"><i class="fas fa-graduation-cap fa-fw"></i>Google Scholar</a>
+        <a href="https://scholar.google.com/citations?user=D6ImTuAAAAAJ&hl=en" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;D6ImTuAAAAAJ&amp;hl&#x3D;en" rel="noopener" target="_blank"><i class="fas fa-graduation-cap fa-fw"></i>Google Scholar<span class="scholar-cite-badge" data-scholar-user="D6ImTuAAAAAJ" title="Total citations on Google Scholar"><span class="scholar-cite-count">331</span> cites</span></a>
       </span>
   </div>
 
@@ -294,12 +294,97 @@
   <span class="author" itemprop="copyrightHolder">Yaoqi Chen</span>
 </div><script>
   (function() {
-    var el = document.querySelector('footer [itemprop="copyrightYear"]');
-    if (el) {
+    // 1. Auto-update copyright year
+    var yearEl = document.querySelector('footer [itemprop="copyrightYear"]');
+    if (yearEl) {
       var year = new Date().getFullYear();
-      var built = parseInt(el.textContent, 10) || 0;
+      var built = parseInt(yearEl.textContent, 10) || 0;
       if (year > built) {
-        el.textContent = year;
+        yearEl.textContent = year;
+      }
+    }
+
+    function readCache(key, ttlMs) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (!raw) return null;
+        var item = JSON.parse(raw);
+        if (item && Date.now() - item.t < ttlMs) return item.v;
+      } catch (e) {}
+      return null;
+    }
+
+    function writeCache(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: val }));
+      } catch (e) {}
+    }
+
+    function formatCount(n) {
+      if (typeof n === 'number') {
+        return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+      }
+      return String(n);
+    }
+
+    // 2. Live GitHub stars (via CDN-cached Shields.io JSON, fallback to GitHub API)
+    var STAR_TTL = 60 * 60 * 1000;
+    var repoLinks = document.querySelectorAll('a.pub-link-code[data-repo]');
+    repoLinks.forEach(function(link) {
+      var repo = link.getAttribute('data-repo');
+      var countEl = link.querySelector('.pub-star-count');
+      if (!repo || !countEl) return;
+
+      var cacheKey = 'gh_stars:' + repo;
+      var cached = readCache(cacheKey, STAR_TTL);
+      if (cached !== null) {
+        countEl.textContent = cached;
+        return;
+      }
+
+      fetch('https://img.shields.io/github/stars/' + repo + '.json')
+        .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function(data) {
+          if (data && data.value && !/invalid|not found/i.test(data.value)) {
+            countEl.textContent = data.value;
+            writeCache(cacheKey, data.value);
+          }
+        })
+        .catch(function() {
+          fetch('https://api.github.com/repos/' + repo)
+            .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function(data) {
+              if (data && typeof data.stargazers_count === 'number') {
+                var text = formatCount(data.stargazers_count);
+                countEl.textContent = text;
+                writeCache(cacheKey, text);
+              }
+            })
+            .catch(function() {});
+        });
+    });
+
+    // 3. Live Google Scholar citations from GitHub Actions stats branch
+    var CITE_TTL = 6 * 60 * 60 * 1000;
+    var citeBadge = document.querySelector('.scholar-cite-badge');
+    if (citeBadge) {
+      var citeEl = citeBadge.querySelector('.scholar-cite-count');
+      var citeKey = 'gs_citations:' + (citeBadge.getAttribute('data-scholar-user') || '');
+      var cachedCites = readCache(citeKey, CITE_TTL);
+      if (cachedCites !== null && citeEl) {
+        citeEl.textContent = cachedCites;
+      } else if (citeEl) {
+        fetch('https://raw.githubusercontent.com/Komorebi660/Komorebi660.github.io/google-scholar-stats/gs_data.json')
+          .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function(data) {
+            if (data && typeof data.citations === 'number' && data.citations > 0) {
+              var text = formatCount(data.citations);
+              citeEl.textContent = text;
+              citeBadge.title = data.citations + ' citations on Google Scholar';
+              writeCache(citeKey, text);
+            }
+          })
+          .catch(function() {});
       }
     }
   })();
