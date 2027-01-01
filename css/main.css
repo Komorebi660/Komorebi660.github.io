@@ -1265,7 +1265,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #4bff86;
+  background: #d2552b;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3008,16 +3008,12 @@ ul.breadcrumb li + li:last-child {
   opacity: 1;
 }
 .post-body .edu-logos img.edu-logo-ustc {
-  width: 38px;
-  height: 38px;
-}
-.post-body .edu-logos img.edu-logo-ustc.edu-logo-single {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
 }
 .post-body .edu-logos img.edu-logo-ms {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
 }
 @media (prefers-color-scheme: dark) {
   .post-body .edu-logos img.edu-logo {
